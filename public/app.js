@@ -90,7 +90,7 @@ function render(data) {
       const part = m.ov < full ? `<span class="mins">${m.ov} of ${full} min ${minsLabel}</span>` : "";
       const name = m.n > 1 ? `${m.group} (${m.n} lessons)` : m.code;
       const cls = clsFn(m);
-      return `<div class="lesson ${cls}"><b>${esc(name)}</b>${cls === "out" ? `<span class="outtag">Class taken out</span>` : ""}${esc(m.start)}–${esc(m.end)} · ${esc(m.room)} · ${esc(m.staff)}${was}${part}` +
+      return `<div class="lesson ${cls}"><b>${esc(name)}</b>${cls === "out" ? `<span class="outtag">Class taken out</span>` : ""}${esc(m.start)}–${esc(m.end)} · ${esc(m.staff)}${was}${part}` +
         (showTitle ? `<div>${esc(m.title)}</div>` : "") + `</div>`;
     }).join("");
   };
@@ -113,7 +113,7 @@ function render(data) {
             <div class="count">${rows.length} group${rows.length === 1 ? "" : "s"}</div>
             <ul>${rows.map(r => `<li>
               <div class="grp">${esc(r.group)}</div>
-              <div class="meta"><span>${esc(r.title)}</span><span class="who">${esc(r.staff)} · ${esc(r.room)}</span></div>
+              <div class="meta"><span>${esc(r.title)}</span><span class="who">${esc(r.staff)}</span></div>
             </li>`).join("") || `<li class="empty">No first-year groups</li>`}</ul>
           </div>`;
         }).join("")}</div>
@@ -131,7 +131,6 @@ function render(data) {
       const released = st.filter(x => x.state === "released").map(x => x.code);
       const part = st.filter(x => x.state === "part").map(x => x.code);
       const free = st.filter(x => x.state === "free").map(x => x.code);
-      const rooms = uniq(st.filter(x => x.state === "released").flatMap(x => x.p.map(l => l.room)));
       const line = (label, list) => `<div class="line"><span>${label}</span> ${list.length ? list.map(esc).join(", ") : "none"}</div>`;
       return `<div class="card">
         <div class="when">${s.day} · ${s.name}</div>
@@ -141,7 +140,6 @@ function render(data) {
         ${line("Teachers released:", released)}
         ${part.length ? line("Part released:", part) : ""}
         ${line("Free anyway:", free)}
-        ${line("Rooms freed:", rooms)}
       </div>`;
     }).join("");
 
@@ -174,9 +172,9 @@ function render(data) {
     // Lessons with no year in the code
     const unk = slots.flatMap(s => lessons.filter(l => l.year === null && inSlot(l, s)).map(l => ({ s, l })));
     document.getElementById("unknown").innerHTML =
-      `<thead><tr><th>Day</th><th>Session</th><th>Code</th><th>What</th><th>Time</th><th>Room</th><th>Staff</th><th>Type</th></tr></thead><tbody>` +
+      `<thead><tr><th>Day</th><th>Session</th><th>Code</th><th>What</th><th>Time</th><th>Staff</th><th>Type</th></tr></thead><tbody>` +
       unk.map(({ s, l }) => `<tr><td>${s.day}</td><td>${s.name}</td><td>${esc(l.code)}</td><td>${esc(l.title)}</td>
-        <td>${l.start}–${l.end}</td><td>${esc(l.room)}</td><td>${esc(l.staff)}</td><td>${l.kind}</td></tr>`).join("") +
+        <td>${l.start}–${l.end}</td><td>${esc(l.staff)}</td><td>${l.kind}</td></tr>`).join("") +
       "</tbody>";
   }
 
