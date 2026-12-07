@@ -54,7 +54,12 @@ function render(data) {
   const noYear = l => l.kind === "class" && l.year === null;
   const unknownIn = () => document.getElementById("showUnknown").checked;
   // A group is a candidate if it is first year (or year unknown and the box is ticked).
-  const candidate = l => l.kind === "class" && (l.year === 1 || (unknownIn() && l.year === null));
+  const eligible = l => l.kind === "class" && (l.year === 1 || (unknownIn() && l.year === null));
+  // Groups unticked in "Groups taking part" are left out (e.g. a class with an assessment).
+  const EXCL = "excluded-v1";
+  const excluded = () => new Set(JSON.parse(localStorage.getItem(EXCL) || "[]"));
+  let excl = excluded();
+  const candidate = l => eligible(l) && !excl.has(l.group);
   const key = s => `${s.day}|${s.name}`;
   const short = k => { const [d, n] = k.split("|"); return `${d.slice(0, 3)} ${n.replace("Session ", "S")}`; };
   const slotOf = l => slots.find(s => inSlot(l, s));
@@ -94,7 +99,8 @@ function render(data) {
     const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
     if (k === auto[g]) delete saved[g]; else saved[g] = k;
     localStorage.setItem(STORE, JSON.stringify(saved));
-    document.getElementById("reset").onclick = () => { localStorage.removeItem(STORE); draw(); };
+    document.getElementById("tickall").onclick = () => { localStorage.removeItem(EXCL); draw(); };
+  document.getElementById("reset").onclick = () => { localStorage.removeItem(STORE); draw(); };
   draw();
   }
   // A lesson is "pulled" if its group attends the session that lesson falls in.
@@ -167,7 +173,30 @@ function render(data) {
       </section>`).join("");
   }
 
+  // Checklist of every first-year group with a lesson in one of the sessions.
+  function drawPicker() {
+    const all = {};
+    lessons.filter(l => eligible(l) && slotOf(l)).forEach(l => {
+      const g = all[l.group] ||= { title: l.title, staff: new Set() };
+      g.staff.add(l.staff);
+    });
+    const names = Object.keys(all).sort();
+    const on = names.filter(g => !excl.has(g)).length;
+    document.getElementById("pickcount").textContent = `${on} of ${names.length} taking part`;
+    document.getElementById("picker").innerHTML = names.map(g => `<label class="pick ${excl.has(g) ? "off" : ""}">
+      <input type="checkbox" data-g="${esc(g)}" ${excl.has(g) ? "" : "checked"}>
+      <span><b>${esc(g)}</b><small>${esc(all[g].title)} · ${[...all[g].staff].sort().map(esc).join(", ")}</small></span>
+    </label>`).join("");
+    document.querySelectorAll("#picker input").forEach(el => el.onchange = () => {
+      el.checked ? excl.delete(el.dataset.g) : excl.add(el.dataset.g);
+      localStorage.setItem(EXCL, JSON.stringify([...excl]));
+      draw();
+    });
+  }
+
   function draw() {
+    excl = excluded();
+    drawPicker();
     computeAssign();
     drawDays();
     document.querySelectorAll("select.choice").forEach(el => el.onchange = () => setChoice(el.dataset.g, el.value));
@@ -230,6 +259,7 @@ function render(data) {
 
   document.getElementById("onlyClash").onchange = draw;
   document.getElementById("showUnknown").onchange = draw;
+  document.getElementById("tickall").onclick = () => { localStorage.removeItem(EXCL); draw(); };
   document.getElementById("reset").onclick = () => { localStorage.removeItem(STORE); draw(); };
   draw();
 
