@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: first-year-session-planner
+    runtime: static
+    buildCommand: echo "static site, no build"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex

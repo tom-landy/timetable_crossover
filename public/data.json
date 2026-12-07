@@ -1,0 +1,1684 @@
+{
+ "staff": [
+  {
+   "code": "AJI",
+   "name": "Akanshi Jain",
+   "week": "14/12/26",
+   "source": "AJI.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W129",
+     "code": "BUS-FC2-QSB-MO1",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Monday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W129",
+     "code": "BUS-FC2-QSB-MO2",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W131",
+     "code": "BUS-ALL-C1A-MO3",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W131",
+     "code": "BUS-ALL-C1A-MO5",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-MO6",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W131",
+     "code": "BUS-ALL-G1A-TU3",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W131",
+     "code": "BUS-ALL-G1A-TU5",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W131",
+     "code": "BUS-ALL-C1A-WE1",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W131",
+     "code": "BUS-ALL-C1A-WE2",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W131",
+     "code": "BUS-ALL-E1A-WE3",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W131",
+     "code": "BUS-ALL-E1A-WE5",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W132",
+     "code": "BUS-ALL-F1A-TH1",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W132",
+     "code": "BUS-ALL-F1A-TH2",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W134",
+     "code": "ECO-ALL-D1A-TH3",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W134",
+     "code": "ECO-ALL-D1A-TH5",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W131",
+     "code": "BUS-ALL-G1A-TH6",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W131",
+     "code": "BUS-ALL-E1A-FR1",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W131",
+     "code": "BUS-ALL-E1A-FR2",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W132",
+     "code": "ECO-ALL-B1A-FR3",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W132",
+     "code": "ECO-ALL-B1A-FR5",
+     "title": "Economics A Level"
+    }
+   ]
+  },
+  {
+   "code": "BWI",
+   "name": "Ben Whittingham",
+   "week": "07/12/26",
+   "source": "BWI.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W134",
+     "code": "ECO-ALL-D1A-MO1",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W134",
+     "code": "ECO-ALL-D1A-MO2",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W134",
+     "code": "ECO-ALL-C2A-MO3",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W134",
+     "code": "ECO-ALL-B1A-TU1",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W134",
+     "code": "ECO-ALL-B1A-TU2",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W134",
+     "code": "ECO-ALL-G2A-TU3",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W134",
+     "code": "ECO-ALL-F2A-TU6",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W134",
+     "code": "ECO-ALL-C2A-WE1",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W132",
+     "code": "ECO-ALL-E1A-WE3",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W132",
+     "code": "ECO-ALL-E1A-WE5",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W134",
+     "code": "ECO-ALL-F2A-TH1",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W132",
+     "code": "BUS-ALL-D1A-TH3",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W132",
+     "code": "BUS-ALL-D1A-TH5",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W134",
+     "code": "ECO-ALL-G2A-TH6",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W134",
+     "code": "ECO-ALL-B1B-FR3",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W134",
+     "code": "ECO-ALL-B1B-FR5",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "W131",
+     "code": "ENR-ENT-DIG-FR6",
+     "title": "Digital Marketing Enrichment - FRI 6"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "W131",
+     "code": "LS-F-BWI-FR-FR6",
+     "title": "Learning Support - Fri 6 - BWI"
+    }
+   ]
+  },
+  {
+   "code": "EDV",
+   "name": "Ellen Davoudi-Meredith",
+   "week": "14/12/26",
+   "source": "EDV.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W130",
+     "code": "LAW-CL3-D2A-MO1",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W129",
+     "code": "LAW-CL3-C1A-MO3",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Monday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W129",
+     "code": "LAW-CL3-C1A-MO5",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W129",
+     "code": "LAW-CL3-A2A-MO6",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W129",
+     "code": "LAW-CL3-G1A-TU3",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Tuesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W129",
+     "code": "LAW-CL3-G1A-TU5",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W129",
+     "code": "LAW-CL3-C1A-WE1",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Wednesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W129",
+     "code": "LAW-CL3-C1A-WE2",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W129",
+     "code": "LAW-ALL-E1B-WE3",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W129",
+     "code": "LAW-ALL-E1B-WE5",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W129",
+     "code": "LAW-ALL-F1A-TH1",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W129",
+     "code": "LAW-ALL-F1A-TH2",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W131",
+     "code": "AAT-TLV-Q1A-TH3",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Thursday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W131",
+     "code": "AAT-TLV-Q1A-TH5",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W129",
+     "code": "LAW-CL3-G1A-TH6",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W129",
+     "code": "LAW-ALL-E1B-FR1",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W129",
+     "code": "LAW-ALL-E1B-FR2",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "C121",
+     "code": "LS-F-EDV-TU-FR6",
+     "title": "Learning Support - Tue 6 - EDV"
+    }
+   ]
+  },
+  {
+   "code": "JLN",
+   "name": "Joe Langley",
+   "week": "14/12/26",
+   "source": "JLN.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T103",
+     "code": "BUS-TLV-Q1A-MO3",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Monday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T103",
+     "code": "BUS-TLV-Q1A-MO5",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "T103",
+     "code": "LS-F-JLN-MO-MO6",
+     "title": "Learning Support - Mon 6 - JLN"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W127",
+     "code": "POL-ALL-B2A-TU1",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W127",
+     "code": "POL-ALL-G1A-TU3",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W127",
+     "code": "POL-ALL-G1A-TU5",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W129",
+     "code": "LAW-ALL-F1A-TU6",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W130",
+     "code": "LAW-ALL-C1A-WE1",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W130",
+     "code": "LAW-ALL-C1A-WE2",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W127",
+     "code": "POL-ALL-E2A-WE3",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W127",
+     "code": "POL-ALL-A1A-WE6",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T104",
+     "code": "BUS-TLV-Q1B-TH1",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Thursday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T104",
+     "code": "BUS-TLV-Q1B-TH2",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W127",
+     "code": "POL-ALL-D1A-TH3",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W127",
+     "code": "POL-ALL-D1A-TH5",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W127",
+     "code": "POL-ALL-E2A-FR1",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W127",
+     "code": "POL-ALL-B2A-FR3",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "W130",
+     "code": "ENR-ENT-DEC-FR6",
+     "title": "Debating Club Enrichment - Fri 6"
+    }
+   ]
+  },
+  {
+   "code": "NGA",
+   "name": "Nicola Garstang",
+   "week": "07/12/26",
+   "source": "NGA.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W131",
+     "code": "LHL-MO2",
+     "title": "Tutor Group Year 1 - Management and Admi"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T104",
+     "code": "BUS-TLV-Q1B-MO3",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Monday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T104",
+     "code": "BUS-TLV-Q1B-MO5",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "T104",
+     "code": "BUS-TLV-Q1A-MO6",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W129",
+     "code": "ECO-ALL-B1B-TU1",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W129",
+     "code": "ECO-ALL-B1B-TU2",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T103",
+     "code": "BUS-TLV-Q1B-WE3",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T103",
+     "code": "BUS-TLV-Q1B-WE5",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T104",
+     "code": "BUS-TLV-Q1A-TH3",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Thursday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T104",
+     "code": "BUS-TLV-Q1A-TH5",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W132",
+     "code": "ECO-ALL-E1A-FR1",
+     "title": "Economics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W132",
+     "code": "ECO-ALL-E1A-FR2",
+     "title": "Economics A Level"
+    }
+   ]
+  },
+  {
+   "code": "NPO",
+   "name": "Nic Potter",
+   "week": "14/12/26",
+   "source": "NPO.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-MO1",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Monday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-MO2",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "WG34",
+     "code": "ACA-PPR-QSA",
+     "title": "replacement classroo"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "IT/LRC",
+     "code": "ACA-PPR-QSA-MO3",
+     "title": "Academic Progression Programme"
+    },
+    {
+     "day": "Monday",
+     "start": "12:30",
+     "end": "13:35",
+     "room": "T101",
+     "code": "BUS-BND-Q2B-MO3",
+     "title": "Business BTEC Extended Diploma Level 3"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W134",
+     "code": "BUS-BND-Q2B-MO6",
+     "title": "Business BTEC Extended Diploma Level 3"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W131",
+     "code": "BUS-EC3-B2A-TU1",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T103",
+     "code": "BUS-FC2-QSB-TU3",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Tuesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T103",
+     "code": "BUS-FC2-QSB-TU5",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "C120",
+     "code": "BUS-FC2-QSA-FR6",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W132",
+     "code": "BUS-ALL-C2A-WE1",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "IT/LRC",
+     "code": "BUS-FC2-QSB-WE3",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "IT/LRC",
+     "code": "BUS-FC2-QSB-WE5",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W127",
+     "code": "BUS-EC3-F2A-TH1",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Thursday",
+     "start": "12:30",
+     "end": "13:35",
+     "room": "IT/LRC",
+     "code": "BUS-BND-Q2B-TH3",
+     "title": "Business BTEC Extended Diploma Level 3"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W132",
+     "code": "BUS-ALL-G2A-TH6",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W131",
+     "code": "BUS-EC3-B2A-FR3",
+     "title": "Business (BTEC) National Ext Cert"
+    }
+   ]
+  },
+  {
+   "code": "RBA",
+   "name": "Beck Brann",
+   "week": "07/12/26",
+   "source": "RBA.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "T104",
+     "code": "BUS-BND-Q2B-MO1",
+     "title": "Business BTEC Extended Diploma Level 3"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "IT/LRC",
+     "code": "ACA-PPR-QSA-MO3",
+     "title": "Academic Progression Programme"
+    },
+    {
+     "day": "Monday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "WG34",
+     "code": "ACA-PPR-QSA",
+     "title": "replacement classroo"
+    },
+    {
+     "day": "Monday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "IT/LRC",
+     "code": "ACA-PPR-QSA-MO5",
+     "title": "Academic Progression Programme"
+    },
+    {
+     "day": "Monday",
+     "start": "17:45",
+     "end": "19:45",
+     "room": "C119",
+     "code": "BSU-CE2-MON-MO8",
+     "title": "Creating a Business Start-Up Certificate"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "T104",
+     "code": "AAT-TLV-Q2A-TU1",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T101",
+     "code": "AAT-TLV-Q1A-TU3",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Tuesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T101",
+     "code": "AAT-TLV-Q1A-TU5",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "T104",
+     "code": "AAT-TLV-Q2A-TU6",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "T001",
+     "code": "BUS-BND-Q2B-WE1",
+     "title": "Business BTEC Extended Diploma Level 3"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "T001",
+     "code": "BUS-BND-Q2B-WE3",
+     "title": "Business BTEC Extended Diploma Level 3"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "C120",
+     "code": "AAT-TLV-Q2A-TH1",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T104",
+     "code": "AAT-TLV-Q1A-FR1",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Friday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T104",
+     "code": "AAT-TLV-Q1A-FR2",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T103",
+     "code": "BUS-FC2-QSB-FR3",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Friday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T103",
+     "code": "BUS-FC2-QSB-FR5",
+     "title": "Business BTEC First Certificate Level 2"
+    }
+   ]
+  },
+  {
+   "code": "RJI",
+   "name": "Ryan Jinks",
+   "week": "14/12/26",
+   "source": "RJI.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W130",
+     "code": "LAW-ALL-C1A-MO3",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W130",
+     "code": "LAW-ALL-C1A-MO5",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "W130",
+     "code": "LS-F-RJI-MO-MO6",
+     "title": "Learning Support - Mon 6 - RJI"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W130",
+     "code": "LAW-ALL-B2A-TU1",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W130",
+     "code": "LAW-ALL-G2A-TU3",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W130",
+     "code": "LAW-ALL-F2A-TU6",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W130",
+     "code": "LAW-ALL-E1A-WE3",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W130",
+     "code": "LAW-ALL-E1A-WE5",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W129",
+     "code": "LAW-CL3-A2A-WE6",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W130",
+     "code": "LAW-ALL-F2A-TH1",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W130",
+     "code": "LAW-CL3-D2A-TH3",
+     "title": "Law (Applied) BTEC National Extended Cer"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W130",
+     "code": "LAW-ALL-G2A-TH6",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W130",
+     "code": "LAW-ALL-E1A-FR1",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W130",
+     "code": "LAW-ALL-E1A-FR2",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W130",
+     "code": "LAW-ALL-B2A-FR3",
+     "title": "Law A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "W127",
+     "code": "ENR-ENT-DAR-FR6",
+     "title": "Darts Enrichment - Fri 6"
+    }
+   ]
+  },
+  {
+   "code": "SWE",
+   "name": "Sam Weller",
+   "week": "07/12/26",
+   "source": "SWE.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W132",
+     "code": "BUS-ALL-D1A-MO1",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W132",
+     "code": "BUS-ALL-D1A-MO2",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W132",
+     "code": "BUS-ALL-C2A-MO3",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W132",
+     "code": "BUS-ALL-A2A-MO6",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W132",
+     "code": "BUS-EC3-B1A-TU1",
+     "title": "Business (BTEC) National Extended Certif"
+    },
+    {
+     "day": "Tuesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W132",
+     "code": "BUS-EC3-B1A-TU2",
+     "title": "Business (BTEC) National Extended Certif"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W132",
+     "code": "BUS-ALL-G2A-TU3",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W132",
+     "code": "BUS-ALL-F1A-TU6",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W134",
+     "code": "BUS-ALL-E2A-WE3",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Wednesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W132",
+     "code": "BUS-ALL-A2A-WE6",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "T103",
+     "code": "BUS-BND-Q2B-TH6",
+     "title": "Business BTEC Extended Diploma Level 3"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W134",
+     "code": "BUS-ALL-E2A-FR1",
+     "title": "Business A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "W129",
+     "code": "BUS-EC3-B1A-FR3",
+     "title": "Business (BTEC) National Extended Certif"
+    },
+    {
+     "day": "Friday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "W129",
+     "code": "BUS-EC3-B1A-FR5",
+     "title": "Business (BTEC) National Extended Certif"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "W132",
+     "code": "LS-F-SWE-FR6-FR6",
+     "title": "Learning Support - Fri 6 - SWE"
+    }
+   ]
+  },
+  {
+   "code": "TCA",
+   "name": "Toby Carpenter",
+   "week": "14/12/26",
+   "source": "TCA.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "12:00",
+     "end": "16:00",
+     "room": "C120",
+     "code": "AAT-CE2-QSA-MO3",
+     "title": "Accounting Certificate Level 2 (Adults)"
+    },
+    {
+     "day": "Tuesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "C120",
+     "code": "AAT-TLV-Q2A-TU3",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "T101",
+     "code": "AAT-TLV-Q1A-TU6",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T104",
+     "code": "BUS-TLV-Q1B-WE1",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Wednesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T104",
+     "code": "BUS-TLV-Q1B-WE2",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "C120",
+     "code": "AAT-TLV-Q2A-WE3",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Wednesday",
+     "start": "14:15",
+     "end": "18:15",
+     "room": "C120",
+     "code": "AAT-D3A-QSA-WE6",
+     "title": "Accounting Diploma Level 3 (Adults)"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T101",
+     "code": "AAT-TLV-Q1A-TH1",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Thursday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T101",
+     "code": "AAT-TLV-Q1A-TH2",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "C120",
+     "code": "AAT-TLV-Q2A-TH3",
+     "title": "Accounting T Level Technical"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "T101",
+     "code": "AAT-TLV-Q1A-TH6",
+     "title": "Accounting T Level Technical"
+    }
+   ]
+  },
+  {
+   "code": "TLN",
+   "name": "Tom Landy",
+   "week": "07/12/26",
+   "source": "TLN.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T103",
+     "code": "BUS-TLV-Q1B-MO1",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Monday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T103",
+     "code": "BUS-TLV-Q1B-MO2",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Monday",
+     "start": "11:25",
+     "end": "13:35",
+     "room": "W127",
+     "code": "BUS-EC3-C2A-MO3",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W131",
+     "code": "BUS-EC3-A1A-MO6",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "T103",
+     "code": "BUS-EC3-F2A-TU6",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "C121",
+     "code": "LS-F-TLN-WE-WE1",
+     "title": "Learning Support - Wed 1 - TLN"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "11:10",
+     "room": "W127",
+     "code": "BUS-EC3-C2A-WE1",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T104",
+     "code": "BUS-EC3-E1A-WE3",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T104",
+     "code": "LS-F-TLN-WE-WE3",
+     "title": "Learning Support - Wed 3 - TLN"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T104",
+     "code": "BUS-EC3-E1A-WE5",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Wednesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W131",
+     "code": "BUS-EC3-A1A-WE6",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Thursday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T103",
+     "code": "BUS-TLV-Q1A-TH1",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Thursday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T103",
+     "code": "BUS-TLV-Q1A-TH2",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T103",
+     "code": "BUS-TLV-Q1B-TH3",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Thursday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T103",
+     "code": "BUS-TLV-Q1B-TH5",
+     "title": "Management & Administration T Lvl Grp B"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "C120",
+     "code": "LS-F-TLN-TH-TH6",
+     "title": "Learning Support - Thu 6 - TLN"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "E209",
+     "code": "BUS-EC3-E1A-FR1",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Friday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "E209",
+     "code": "BUS-EC3-E1A-FR2",
+     "title": "Business (BTEC) National Ext Cert"
+    },
+    {
+     "day": "Friday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T104",
+     "code": "BUS-TLV-Q1A-FR3",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Friday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T104",
+     "code": "BUS-TLV-Q1A-FR5",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "T103",
+     "code": "ENR-ENT-SSW-FR6",
+     "title": "Soft Skills For The Workplace - FRI 6"
+    }
+   ]
+  },
+  {
+   "code": "TWE",
+   "name": "Tom Wells",
+   "week": "14/12/26",
+   "source": "TWE.pdf",
+   "lessons": [
+    {
+     "day": "Monday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "W127",
+     "code": "POL-ALL-D1A-MO1",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "W127",
+     "code": "POL-ALL-D1A-MO2",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Monday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W127",
+     "code": "POL-ALL-A1A-MO6",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Tuesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-TU1",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Tuesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-TU2",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Tuesday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W127",
+     "code": "BUS-FC2-QSB-TU6",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Wednesday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T103",
+     "code": "BUS-FC2-QSB-WE1",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Wednesday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T103",
+     "code": "BUS-FC2-QSB-WE2",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Wednesday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-WE3",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Wednesday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-WE5",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Thursday",
+     "start": "11:25",
+     "end": "12:30",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-TH3",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Thursday",
+     "start": "13:10",
+     "end": "14:15",
+     "room": "T101",
+     "code": "BUS-FC2-QSA-TH5",
+     "title": "Business BTEC First Certificate Level 2"
+    },
+    {
+     "day": "Thursday",
+     "start": "14:15",
+     "end": "16:25",
+     "room": "W127",
+     "code": "POL-ALL-G1A-TH6",
+     "title": "Politics A Level"
+    },
+    {
+     "day": "Friday",
+     "start": "09:00",
+     "end": "10:05",
+     "room": "T101",
+     "code": "BUS-TLV-Q1A-FR1",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Friday",
+     "start": "10:20",
+     "end": "11:25",
+     "room": "T101",
+     "code": "BUS-TLV-Q1A-FR2",
+     "title": "Management & Administration T Lvl Grp A"
+    },
+    {
+     "day": "Friday",
+     "start": "14:15",
+     "end": "15:20",
+     "room": "W127",
+     "code": "LS-F-TWE-FR-FR6",
+     "title": "Learning Support - Fri 6 - TWE"
+    }
+   ]
+  }
+ ]
+}

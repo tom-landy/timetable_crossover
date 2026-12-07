@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-year session planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>First-year session planner</h1>
+  <p id="sub"></p>
+</header>
+
+<main>
+  <section>
+    <h2>Summary by session</h2>
+    <div id="summary" class="cards"></div>
+  </section>
+
+  <section>
+    <h2>First-year classes in each session</h2>
+    <p class="note">A cell shows the lesson a class has that overlaps the session. Any overlap counts as busy. Minutes in lesson are shown when the lesson does not fill the whole session (often just a break or lunch).</p>
+    <div class="filters">
+      <label><input type="checkbox" id="onlyClash" checked> Only classes with a lesson on Mon/Tue</label>
+      <label><input type="checkbox" id="showUnknown"> Include groups with no year in the code (e.g. QSA, QSB)</label>
+    </div>
+    <div class="scroll"><table id="classes"></table></div>
+  </section>
+
+  <section>
+    <h2>Staff in each session</h2>
+    <p class="note"><span class="key y1"></span> teaching first years <span class="key other"></span> teaching something else <span class="key free"></span> free</p>
+    <div class="scroll"><table id="staff"></table></div>
+  </section>
+
+  <section>
+    <h2>Not counted as first years</h2>
+    <p class="note">Lessons on Mon/Tue in these sessions where the code has no year digit. Check whether any of these students should be included.</p>
+    <div class="scroll"><table id="unknown"></table></div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>
