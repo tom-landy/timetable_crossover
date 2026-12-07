@@ -20,10 +20,10 @@
 
   <section>
     <h2>First-year classes taken out of lessons</h2>
-    <p class="note">Each cell is the lesson that class would miss. Where the lesson does not fill the whole session, the minutes missed are shown (usually the gap is just a break or lunch).</p>
+    <p class="note">Each cell is the lesson that class would miss. For the event, first years (including one-year Level 2 courses) follow the 2nd-year timetable: periods 1 and 2 become 09:00–11:10, periods 3 and 5 become 11:25–13:35, period 6 stays 14:15–16:25. Their usual times are shown underneath.</p>
     <div class="filters">
       <label><input type="checkbox" id="onlyClash" checked> Only classes that miss a lesson</label>
-      <label><input type="checkbox" id="showUnknown"> Also take out groups with no year in the code (e.g. QSA, QSB Level 2)</label>
+      <label><input type="checkbox" id="showUnknown"> Also take out groups with no year or level in the code</label>
     </div>
     <div class="scroll"><table id="classes"></table></div>
   </section>
@@ -35,8 +35,8 @@
   </section>
 
   <section>
-    <h2>Lessons with no year in the code</h2>
-    <p class="note">These run during the sessions but are not treated as first years unless you tick the box above. Check whether any of these students should come out too.</p>
+    <h2>Not taken out</h2>
+    <p class="note">These run during the sessions but are not treated as first years (adult courses, learning support, enrichment, and groups with no year or level). Tick the box above to take out the classes among them.</p>
     <div class="scroll"><table id="unknown"></table></div>
   </section>
 </main>

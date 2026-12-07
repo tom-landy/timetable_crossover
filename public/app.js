@@ -9,6 +9,9 @@ const PLAN = {
     { name: "Session 2", start: "11:25", end: "13:35" },
     { name: "Session 3", start: "14:15", end: "16:25" },
   ],
+  // For the event, first years follow the 2nd-year timetable:
+  // their periods 1+2 -> session 1, 3+5 -> session 2, 6 -> session 3.
+  periodToSession: { 1: 0, 2: 0, 3: 1, 4: 1, 5: 1, 6: 2 },
 };
 // -------------------------------------------------
 
@@ -26,15 +29,27 @@ function classify(l) {
   let year = seg ? Number(seg[1]) : null;
   const ty = l.title.match(/Year (\d)/);
   if (year === null && ty) year = Number(ty[1]);
+  // Level 2 courses are one year, so they count as first years (adult courses excluded).
+  const level2 = year === null && kind === "class" && /Level 2/.test(l.title) && !/Adults/.test(l.title);
+  if (level2) year = 1;
   const group = kind === "class" ? parts.slice(0, 3).join("-").replace(/-[A-Z]{2}\d$/, "") : l.code;
-  return { kind, year, group, block: seg ? seg[0] : null };
+  return { kind, year, level2, group, block: seg ? seg[0] : level2 ? "L2" : null };
+}
+
+// First-year lessons are moved onto the 2nd-year period times.
+function moveToSecondYear(l) {
+  const m = l.code.match(/-[A-Z]{2}(\d)$/);
+  const idx = m ? PLAN.periodToSession[m[1]] : undefined;
+  if (l.kind !== "class" || l.year !== 1 || idx === undefined) return l;
+  const s = PLAN.sessions[idx];
+  return { ...l, origStart: l.start, origEnd: l.end, start: s.start, end: s.end };
 }
 
 const slots = PLAN.days.flatMap(d => PLAN.sessions.map((s, i) => ({ ...s, day: d.day, date: d.date, first: i === 0 })));
 
 function render(data) {
   const lessons = data.staff.flatMap(st =>
-    st.lessons.map(l => ({ ...l, ...classify(l), staff: st.code, staffName: st.name })));
+    st.lessons.map(l => moveToSecondYear({ ...l, ...classify(l), staff: st.code, staffName: st.name })));
   const inSlot = (l, s) => l.day === s.day && overlap(l, s) > 0;
   const noYear = l => l.kind === "class" && l.year === null;
   const unknownIn = () => document.getElementById("showUnknown").checked;
@@ -63,17 +78,19 @@ function render(data) {
     const merged = {};
     hits.forEach(l => {
       const k = `${l.group}|${l.staff}|${l.room}`;
-      const m = merged[k] ||= { ...l, ov: 0, n: 0 };
+      const m = merged[k] ||= { ...l, ov: 0, n: 0, orig: null };
       if (l.start < m.start) m.start = l.start;
       if (l.end > m.end) m.end = l.end;
       m.ov += overlap(l, s); m.n += 1;
+      if (l.origStart) (m.orig ||= []).push(`${l.origStart}–${l.origEnd}`);
     });
     const full = mins(s.end) - mins(s.start);
     return Object.values(merged).map(m => {
+      const was = m.orig ? `<span class="mins">Normally ${m.orig.sort().join(" + ")}</span>` : "";
       const part = m.ov < full ? `<span class="mins">${m.ov} of ${full} min ${minsLabel}</span>` : "";
       const name = m.n > 1 ? `${m.group} (${m.n} lessons)` : m.code;
       const cls = clsFn(m);
-      return `<div class="lesson ${cls}"><b>${esc(name)}</b>${cls === "out" ? `<span class="outtag">Class taken out</span>` : ""}${esc(m.start)}–${esc(m.end)} · ${esc(m.room)} · ${esc(m.staff)}${part}` +
+      return `<div class="lesson ${cls}"><b>${esc(name)}</b>${cls === "out" ? `<span class="outtag">Class taken out</span>` : ""}${esc(m.start)}–${esc(m.end)} · ${esc(m.room)} · ${esc(m.staff)}${was}${part}` +
         (showTitle ? `<div>${esc(m.title)}</div>` : "") + `</div>`;
     }).join("");
   };
@@ -94,7 +111,7 @@ function render(data) {
         <div class="when">${s.day} · ${s.name}</div>
         <div class="time">${s.start}–${s.end}</div>
         <div class="big">${groups.length} <small>classes taken out</small></div>
-        <div class="blocks">${blocks.map(b => `<span class="chip">Block ${b}</span>`).join("")}</div>
+        <div class="blocks">${blocks.map(b => `<span class="chip">${b === "L2" ? "Level 2" : "Block " + b}</span>`).join("")}</div>
         ${line("Teachers released:", released)}
         ${part.length ? line("Part released:", part) : ""}
         ${line("Free anyway:", free)}
