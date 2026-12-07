@@ -32,8 +32,11 @@ function classify(l) {
   // Level 2 courses are one year, so they count as first years (adult courses excluded).
   const level2 = year === null && kind === "class" && /Level 2/.test(l.title) && !/Adults/.test(l.title);
   if (level2) year = 1;
+  // Academic Progression Programme (ACA-PPR) is a one-year programme: counts as first year.
+  const app = kind === "class" && year === null && parts[0] === "ACA" && parts[1] === "PPR";
+  if (app) year = 1;
   const group = kind === "class" ? parts.slice(0, 3).join("-").replace(/-[A-Z]{2}\d$/, "") : l.code;
-  return { kind, year, level2, group, block: seg ? seg[0] : level2 ? "L2" : null };
+  return { kind, year, level2, group, block: seg ? seg[0] : level2 ? "L2" : app ? "APP" : null };
 }
 
 // First-year lessons are moved onto the 2nd-year period times.
@@ -74,12 +77,12 @@ function render(data) {
   const candidate = l => eligible(l) && !state.out.has(l.group);
 
   // "Like groups": subject from the code prefix, course from the second part of the code.
-  const SUBJECTS = { BUS: "Business", ECO: "Economics", LAW: "Law", POL: "Politics", AAT: "Accounting", LHL: "Tutor groups", ACA: "Academic Progression" };
+  const SUBJECTS = { BUS: "Business", ECO: "Economics", LAW: "Law", POL: "Politics", AAT: "Accounting", LHL: "Tutor groups", ACA: "Academic Progression Programme (APP)" };
   const subjectOf = g => SUBJECTS[g.split("-")[0]] || g.split("-")[0];
   const courseKey = g => g.split("-").slice(0, 2).join("-");
   const courseLabel = {};
   lessons.forEach(l => {
-    if (l.kind !== "class") return;
+    if (l.kind !== "class" || !/^[A-Z]/.test(l.title)) return;
     const t = l.title.replace(/\s+Grp [A-Z]$/, "");
     const k = courseKey(l.group);
     if (!courseLabel[k] || t.length < courseLabel[k].length) courseLabel[k] = t;
@@ -178,9 +181,9 @@ function render(data) {
           const s = { ...se, day: d.day };
           const seen = {};
           lessons.filter(l => pulled(l) && inSlot(l, s)).forEach(l => {
-            const k = `${l.group}|${l.staff}`;
-            (seen[k] ||= { group: l.group, title: l.title, staff: l.staff, times: [] })
-              .times.push(`${l.origStart || l.start}–${l.origEnd || l.end}`);
+            const r = (seen[l.group] ||= { group: l.group, title: l.title, staff: new Set(), times: [] });
+            r.staff.add(l.staff);
+            r.times.push(`${l.origStart || l.start}–${l.origEnd || l.end}`);
           });
           const rows = Object.values(seen).sort((a, b) => byLike(a.group, b.group));
           return `<div class="session">
@@ -188,7 +191,7 @@ function render(data) {
             <div class="count">${rows.length} group${rows.length === 1 ? "" : "s"}</div>
             <ul>${rows.map(r => `<li>
               <div class="grp">${esc(r.group)}${options[r.group].length > 1 ? choice(r.group) : ""}</div>
-              <div class="meta"><span>${esc(courseLabel[courseKey(r.group)] || r.title)}</span><span class="who">${esc(r.staff)}</span></div>
+              <div class="meta"><span>${esc(courseLabel[courseKey(r.group)] || r.title)}</span><span class="who">${[...r.staff].sort().map(esc).join(", ")}</span></div>
               <div class="times">Usual lesson: ${uniq(r.times).map(esc).join(" and ")}</div>
             </li>`).join("") || `<li class="empty">No first-year groups</li>`}</ul>
           </div>`;
@@ -268,7 +271,7 @@ function render(data) {
         <div class="when">${s.day} · ${s.name}</div>
         <div class="time">${s.start}–${s.end}</div>
         <div class="big">${groups.length} <small>classes taken out</small></div>
-        <div class="blocks">${blocks.map(b => `<span class="chip">${b === "L2" ? "Level 2" : "Block " + b}</span>`).join("")}</div>
+        <div class="blocks">${blocks.map(b => `<span class="chip">${b === "L2" ? "Level 2" : b === "APP" ? "APP" : "Block " + b}</span>`).join("")}</div>
         ${line("Teachers released:", released)}
         ${part.length ? line("Part released:", part) : ""}
         ${line("Free anyway:", free)}
