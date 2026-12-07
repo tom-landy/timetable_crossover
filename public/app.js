@@ -179,7 +179,8 @@ function render(data) {
           const seen = {};
           lessons.filter(l => pulled(l) && inSlot(l, s)).forEach(l => {
             const k = `${l.group}|${l.staff}`;
-            seen[k] ||= { group: l.group, title: l.title, staff: l.staff };
+            (seen[k] ||= { group: l.group, title: l.title, staff: l.staff, times: [] })
+              .times.push(`${l.origStart || l.start}–${l.origEnd || l.end}`);
           });
           const rows = Object.values(seen).sort((a, b) => byLike(a.group, b.group));
           return `<div class="session">
@@ -188,13 +189,15 @@ function render(data) {
             <ul>${rows.map(r => `<li>
               <div class="grp">${esc(r.group)}${options[r.group].length > 1 ? choice(r.group) : ""}</div>
               <div class="meta"><span>${esc(courseLabel[courseKey(r.group)] || r.title)}</span><span class="who">${esc(r.staff)}</span></div>
+              <div class="times">Usual lesson: ${uniq(r.times).map(esc).join(" and ")}</div>
             </li>`).join("") || `<li class="empty">No first-year groups</li>`}</ul>
           </div>`;
         }).join("")}</div>
       </section>`).join("");
   }
 
-  // Checklist of every first-year group, grouped by subject then course.
+  const openSubj = new Set();
+  // Checklist of every first-year group, grouped by subject then course; subjects fold open.
   function drawPicker() {
     const all = {};
     lessons.filter(l => eligible(l) && slotOf(l)).forEach(l => (all[l.group] ||= new Set()).add(l.staff));
@@ -205,10 +208,13 @@ function render(data) {
     let html = "", subj = null, course = null;
     names.forEach(g => {
       if (subjectOf(g) !== subj) {
+        if (subj) html += `</div></details>`;
         subj = subjectOf(g); course = null;
         const inSubj = names.filter(n => subjectOf(n) === subj);
         const nOn = inSubj.filter(n => !state.out.has(n)).length;
-        html += `<label class="psubj"><input type="checkbox" data-subj="${esc(subj)}" data-part="${nOn > 0 && nOn < inSubj.length}" ${nOn === inSubj.length ? "checked" : ""}> ${esc(subj)}</label>`;
+        html += `<details class="psubj" data-subj="${esc(subj)}" ${openSubj.has(subj) ? "open" : ""}><summary>
+          <input type="checkbox" data-subj="${esc(subj)}" data-part="${nOn > 0 && nOn < inSubj.length}" ${nOn === inSubj.length ? "checked" : ""}>
+          <span class="sname">${esc(subj)}</span><span class="scount">${nOn} of ${inSubj.length}</span></summary><div class="pbody">`;
       }
       if (courseKey(g) !== course) {
         course = courseKey(g);
@@ -218,8 +224,13 @@ function render(data) {
       html += `<label class="pick ${off ? "off" : ""}"><input type="checkbox" data-g="${esc(g)}" ${off ? "" : "checked"}>
         <b>${esc(g)}</b><small>${[...all[g]].sort().map(esc).join(", ")}</small></label>`;
     });
+    if (subj) html += `</div></details>`;
     const box = document.getElementById("picker");
     box.innerHTML = html;
+    box.querySelectorAll("details.psubj").forEach(d => d.ontoggle = () =>
+      d.open ? openSubj.add(d.dataset.subj) : openSubj.delete(d.dataset.subj));
+    // Ticking a subject should not also open/close it.
+    box.querySelectorAll("summary input").forEach(el => el.onclick = e => e.stopPropagation());
     box.querySelectorAll("input[data-g]").forEach(el => el.onchange = () => {
       el.checked ? state.out.delete(el.dataset.g) : state.out.add(el.dataset.g);
       save(); draw();

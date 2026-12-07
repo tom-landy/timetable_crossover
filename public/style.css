@@ -102,7 +102,13 @@ select.choice { font: inherit; font-size: 12px; font-weight: 400; padding: 2px 4
 @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .picksec { position: static !important; max-height: none !important; } }
 .picksec { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px 14px; }
 .picksec h2 { font-size: 17px; margin: 12px 0 4px; }
-.psubj { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; margin: 16px 0 2px; padding-top: 10px; border-top: 1px solid var(--line); cursor: pointer; }
+.psubj { border-top: 1px solid var(--line); margin-top: 6px; }
+.psubj > summary { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; padding: 10px 0 8px; cursor: pointer; list-style: none; }
+.psubj > summary::-webkit-details-marker { display: none; }
+.psubj > summary::after { content: "▸"; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.psubj[open] > summary::after { content: "▾"; }
+.psubj .scount { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--muted); }
+.pbody { padding-bottom: 8px; }
 .pcourse { font-size: 12px; color: var(--muted); margin: 8px 0 2px 24px; }
 .pick { display: flex; gap: 8px; align-items: baseline; padding: 3px 0 3px 24px; cursor: pointer; }
 .pick input { position: relative; top: 2px; }
@@ -116,3 +122,4 @@ select.choice { font: inherit; font-size: 12px; font-weight: 400; padding: 2px 4
 .subj { font-weight: 600; color: var(--ink); }
 #copylink { font: inherit; font-size: 12px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
 #tickall { font: inherit; font-size: 12px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+.session .times { font-size: 12px; color: var(--ink); margin-top: 2px; }
