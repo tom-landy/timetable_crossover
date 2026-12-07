@@ -95,7 +95,33 @@ function render(data) {
     }).join("");
   };
 
+  // Simple view: one block per day, a column per session, a plain list of groups.
+  function drawDays() {
+    document.getElementById("days").innerHTML = PLAN.days.map(d => `
+      <section class="day">
+        <h2>${d.day} <span>${d.date}</span></h2>
+        <div class="sessions">${PLAN.sessions.map(se => {
+          const s = { ...se, day: d.day };
+          const seen = {};
+          lessons.filter(l => pulled(l) && inSlot(l, s)).forEach(l => {
+            const k = `${l.group}|${l.staff}`;
+            seen[k] ||= { group: l.group, title: l.title, staff: l.staff, room: l.room };
+          });
+          const rows = Object.values(seen).sort((a, b) => a.group.localeCompare(b.group));
+          return `<div class="session">
+            <div class="shead"><b>${se.name}</b><span>${se.start}–${se.end}</span></div>
+            <div class="count">${rows.length} group${rows.length === 1 ? "" : "s"}</div>
+            <ul>${rows.map(r => `<li>
+              <div class="grp">${esc(r.group)}</div>
+              <div class="meta"><span>${esc(r.title)}</span><span class="who">${esc(r.staff)} · ${esc(r.room)}</span></div>
+            </li>`).join("") || `<li class="empty">No first-year groups</li>`}</ul>
+          </div>`;
+        }).join("")}</div>
+      </section>`).join("");
+  }
+
   function draw() {
+    drawDays();
     // Summary cards
     document.getElementById("summary").innerHTML = slots.map(s => {
       const p = lessons.filter(l => pulled(l) && inSlot(l, s));
