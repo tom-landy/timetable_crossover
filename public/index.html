@@ -13,16 +13,22 @@
 </header>
 
 <main>
-  <p class="lead">First-year groups in each session. Each group attends once and comes out of that lesson; first years follow the 2nd-year timetable for the event.
-    Groups with a lesson in more than one session have a drop-down: the suggested session keeps the sessions evenly sized, and in their other sessions they stay in lesson.
-    <button id="reset" hidden>Reset to suggested</button></p>
-  <div id="days"></div>
+  <div class="layout">
+    <aside class="picksec">
+      <h2>Groups taking part</h2>
+      <p class="note">Untick a group to leave it out, e.g. if it has an assessment. <span id="pickcount"></span>
+        <button id="tickall" hidden>Tick all</button></p>
+      <div id="picker"></div>
+    </aside>
 
-  <section class="picksec">
-    <h2>Groups taking part</h2>
-    <p class="note">Untick a group to leave it out (for example if it has an assessment). The sessions above update and rebalance. <span id="pickcount"></span> <button id="tickall">Tick all</button></p>
-    <div id="picker"></div>
-  </section>
+    <div class="content">
+      <p class="lead">Each group attends one session and comes out of that lesson; first years follow the 2nd-year timetable for the event.
+        Groups with a lesson in more than one session have a drop-down. The suggested session keeps sessions evenly sized.
+        <button id="reset" hidden>Reset to suggested</button> <button id="copylink" hidden>Copy link to this plan</button></p>
+      <p id="leftout"></p>
+      <div id="days"></div>
+    </div>
+  </div>
 
   <details>
     <summary>More detail: teachers released, full grids</summary>

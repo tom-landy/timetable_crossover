@@ -18,7 +18,7 @@ body {
   color: var(--ink);
   background: var(--bg);
 }
-header, main, footer { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+header, main, footer { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
 header { padding-top: 24px; }
 h1 { font-size: 22px; margin: 0 0 4px; }
 h2 { font-size: 16px; margin: 32px 0 8px; }
@@ -79,7 +79,7 @@ td.st-teaching .lesson, td.st-part .lesson:not(.out) { background: #eef0f2; bord
 .day h2 { font-size: 20px; margin: 28px 0 10px; }
 .day h2 span { font-weight: 400; color: var(--muted); font-size: 15px; }
 .sessions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-@media (max-width: 820px) { .sessions { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .sessions { grid-template-columns: 1fr; } }
 .session { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .shead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px 0; font-size: 16px; }
 .shead span { color: var(--muted); font-size: 14px; }
@@ -98,13 +98,21 @@ select.choice { font: inherit; font-size: 12px; font-weight: 400; padding: 2px 4
 #reset { font: inherit; font-size: 12px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
 #classes .lesson.stay { background: #eef0f2; border-left-color: #9aa4ae; color: var(--muted); }
 .staytag { display: table; font-size: 10px; font-weight: 600; text-transform: uppercase; background: #9aa4ae; color: #fff; border-radius: 3px; padding: 0 4px; margin: 1px 0 2px; }
-.picksec h2 { font-size: 20px; margin-top: 36px; }
-#picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
-.pick { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
-.pick input { margin-top: 3px; width: 16px; height: 16px; }
-.pick b { display: block; font-size: 15px; }
-.pick small { color: var(--muted); }
-.pick.off { opacity: .5; }
-.pick.off b { text-decoration: line-through; }
-#pickcount { font-weight: 600; color: var(--ink); margin-left: 4px; }
+.layout { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; margin-top: 8px; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .picksec { position: static !important; max-height: none !important; } }
+.picksec { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px 14px; }
+.picksec h2 { font-size: 17px; margin: 12px 0 4px; }
+.psubj { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; margin: 16px 0 2px; padding-top: 10px; border-top: 1px solid var(--line); cursor: pointer; }
+.pcourse { font-size: 12px; color: var(--muted); margin: 8px 0 2px 24px; }
+.pick { display: flex; gap: 8px; align-items: baseline; padding: 3px 0 3px 24px; cursor: pointer; }
+.pick input { position: relative; top: 2px; }
+.pick b { font-size: 14px; }
+.pick small { color: var(--muted); margin-left: auto; }
+.pick.off b { text-decoration: line-through; color: var(--muted); }
+#pickcount { font-weight: 600; color: var(--ink); }
+#leftout { background: #fdf3e1; border: 1px solid #f0d9a8; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+#leftout:empty { display: none; }
+.content .day:first-of-type h2 { margin-top: 8px; }
+.subj { font-weight: 600; color: var(--ink); }
+#copylink { font: inherit; font-size: 12px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
 #tickall { font: inherit; font-size: 12px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }

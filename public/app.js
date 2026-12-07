@@ -55,18 +55,44 @@ function render(data) {
   const unknownIn = () => document.getElementById("showUnknown").checked;
   // A group is a candidate if it is first year (or year unknown and the box is ticked).
   const eligible = l => l.kind === "class" && (l.year === 1 || (unknownIn() && l.year === null));
-  // Groups unticked in "Groups taking part" are left out (e.g. a class with an assessment).
-  const EXCL = "excluded-v1";
-  const excluded = () => new Set(JSON.parse(localStorage.getItem(EXCL) || "[]"));
-  let excl = excluded();
-  const candidate = l => eligible(l) && !excl.has(l.group);
+  // Plan state: groups left out (unticked) and session picks. Kept in memory and mirrored
+  // to the page URL (so a link carries the plan) and to localStorage where available.
+  const STORE = "plan-v2";
+  const state = { out: new Set(), pick: {} };
+  (function load() {
+    let raw = null;
+    const m = location.hash.match(/plan=([^&]+)/);
+    try { raw = m ? JSON.parse(decodeURIComponent(m[1])) : JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { raw = null; }
+    if (raw) { state.out = new Set(raw.out || []); state.pick = raw.pick || {}; }
+  })();
+  function save() {
+    const raw = { out: [...state.out].sort(), pick: state.pick };
+    const empty = !raw.out.length && !Object.keys(raw.pick).length;
+    try { empty ? localStorage.removeItem(STORE) : localStorage.setItem(STORE, JSON.stringify(raw)); } catch (e) {}
+    try { history.replaceState(null, "", empty ? location.pathname : "#plan=" + encodeURIComponent(JSON.stringify(raw))); } catch (e) {}
+  }
+  const candidate = l => eligible(l) && !state.out.has(l.group);
+
+  // "Like groups": subject from the code prefix, course from the second part of the code.
+  const SUBJECTS = { BUS: "Business", ECO: "Economics", LAW: "Law", POL: "Politics", AAT: "Accounting", LHL: "Tutor groups", ACA: "Academic Progression" };
+  const subjectOf = g => SUBJECTS[g.split("-")[0]] || g.split("-")[0];
+  const courseKey = g => g.split("-").slice(0, 2).join("-");
+  const courseLabel = {};
+  lessons.forEach(l => {
+    if (l.kind !== "class") return;
+    const t = l.title.replace(/\s+Grp [A-Z]$/, "");
+    const k = courseKey(l.group);
+    if (!courseLabel[k] || t.length < courseLabel[k].length) courseLabel[k] = t;
+  });
+  const courseRank = k => (/-ALL$/.test(k) ? "0" : "1") + courseLabel[k];
+  const byLike = (a, b) => subjectOf(a).localeCompare(subjectOf(b)) ||
+    courseRank(courseKey(a)).localeCompare(courseRank(courseKey(b))) || a.localeCompare(b);
   const key = s => `${s.day}|${s.name}`;
   const short = k => { const [d, n] = k.split("|"); return `${d.slice(0, 3)} ${n.replace("Session ", "S")}`; };
   const slotOf = l => slots.find(s => inSlot(l, s));
 
   // Each group attends exactly one session. Groups with a lesson in more than one
   // session get the choice that keeps session sizes most even; the page can override it.
-  const STORE = "assign-v1";
   let assign = {}, options = {}, auto = {};
   function computeAssign() {
     options = {};
@@ -91,17 +117,12 @@ function render(data) {
     })(0);
     auto = {};
     Object.entries(options).forEach(([g, o]) => auto[g] = o.length === 1 ? o[0] : best[g]);
-    const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
     assign = { ...auto };
-    Object.entries(saved).forEach(([g, k]) => { if (options[g]?.includes(k)) assign[g] = k; });
+    Object.entries(state.pick).forEach(([g, k]) => { if (options[g]?.includes(k)) assign[g] = k; });
   }
   function setChoice(g, k) {
-    const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
-    if (k === auto[g]) delete saved[g]; else saved[g] = k;
-    localStorage.setItem(STORE, JSON.stringify(saved));
-    document.getElementById("tickall").onclick = () => { localStorage.removeItem(EXCL); draw(); };
-  document.getElementById("reset").onclick = () => { localStorage.removeItem(STORE); draw(); };
-  draw();
+    if (k === auto[g]) delete state.pick[g]; else state.pick[g] = k;
+    save(); draw();
   }
   // A lesson is "pulled" if its group attends the session that lesson falls in.
   const pulled = l => candidate(l) && slotOf(l) && assign[l.group] === key(slotOf(l));
@@ -160,47 +181,67 @@ function render(data) {
             const k = `${l.group}|${l.staff}`;
             seen[k] ||= { group: l.group, title: l.title, staff: l.staff };
           });
-          const rows = Object.values(seen).sort((a, b) => a.group.localeCompare(b.group));
+          const rows = Object.values(seen).sort((a, b) => byLike(a.group, b.group));
           return `<div class="session">
             <div class="shead"><b>${se.name}</b><span>${se.start}–${se.end}</span></div>
             <div class="count">${rows.length} group${rows.length === 1 ? "" : "s"}</div>
             <ul>${rows.map(r => `<li>
               <div class="grp">${esc(r.group)}${options[r.group].length > 1 ? choice(r.group) : ""}</div>
-              <div class="meta"><span>${esc(r.title)}</span><span class="who">${esc(r.staff)}</span></div>
+              <div class="meta"><span>${esc(courseLabel[courseKey(r.group)] || r.title)}</span><span class="who">${esc(r.staff)}</span></div>
             </li>`).join("") || `<li class="empty">No first-year groups</li>`}</ul>
           </div>`;
         }).join("")}</div>
       </section>`).join("");
   }
 
-  // Checklist of every first-year group with a lesson in one of the sessions.
+  // Checklist of every first-year group, grouped by subject then course.
   function drawPicker() {
     const all = {};
-    lessons.filter(l => eligible(l) && slotOf(l)).forEach(l => {
-      const g = all[l.group] ||= { title: l.title, staff: new Set() };
-      g.staff.add(l.staff);
-    });
-    const names = Object.keys(all).sort();
-    const on = names.filter(g => !excl.has(g)).length;
+    lessons.filter(l => eligible(l) && slotOf(l)).forEach(l => (all[l.group] ||= new Set()).add(l.staff));
+    const names = Object.keys(all).sort(byLike);
+    const on = names.filter(g => !state.out.has(g)).length;
     document.getElementById("pickcount").textContent = `${on} of ${names.length} taking part`;
-    document.getElementById("picker").innerHTML = names.map(g => `<label class="pick ${excl.has(g) ? "off" : ""}">
-      <input type="checkbox" data-g="${esc(g)}" ${excl.has(g) ? "" : "checked"}>
-      <span><b>${esc(g)}</b><small>${esc(all[g].title)} · ${[...all[g].staff].sort().map(esc).join(", ")}</small></span>
-    </label>`).join("");
-    document.querySelectorAll("#picker input").forEach(el => el.onchange = () => {
-      el.checked ? excl.delete(el.dataset.g) : excl.add(el.dataset.g);
-      localStorage.setItem(EXCL, JSON.stringify([...excl]));
-      draw();
+    document.getElementById("tickall").hidden = on === names.length;
+    let html = "", subj = null, course = null;
+    names.forEach(g => {
+      if (subjectOf(g) !== subj) {
+        subj = subjectOf(g); course = null;
+        const inSubj = names.filter(n => subjectOf(n) === subj);
+        const nOn = inSubj.filter(n => !state.out.has(n)).length;
+        html += `<label class="psubj"><input type="checkbox" data-subj="${esc(subj)}" data-part="${nOn > 0 && nOn < inSubj.length}" ${nOn === inSubj.length ? "checked" : ""}> ${esc(subj)}</label>`;
+      }
+      if (courseKey(g) !== course) {
+        course = courseKey(g);
+        html += `<div class="pcourse">${esc(courseLabel[course] || course)}</div>`;
+      }
+      const off = state.out.has(g);
+      html += `<label class="pick ${off ? "off" : ""}"><input type="checkbox" data-g="${esc(g)}" ${off ? "" : "checked"}>
+        <b>${esc(g)}</b><small>${[...all[g]].sort().map(esc).join(", ")}</small></label>`;
+    });
+    const box = document.getElementById("picker");
+    box.innerHTML = html;
+    box.querySelectorAll("input[data-g]").forEach(el => el.onchange = () => {
+      el.checked ? state.out.delete(el.dataset.g) : state.out.add(el.dataset.g);
+      save(); draw();
+    });
+    box.querySelectorAll("input[data-subj]").forEach(el => el.indeterminate = el.dataset.part === "true");
+    box.querySelectorAll("input[data-subj]").forEach(el => el.onchange = () => {
+      const tickAll = el.dataset.part === "true" || el.checked;
+      names.filter(n => subjectOf(n) === el.dataset.subj).forEach(n => tickAll ? state.out.delete(n) : state.out.add(n));
+      save(); draw();
     });
   }
 
   function draw() {
-    excl = excluded();
     drawPicker();
     computeAssign();
     drawDays();
+    const left = [...state.out].sort(byLike);
+    document.getElementById("leftout").innerHTML = left.length
+      ? `<b>Left out:</b> ${left.map(esc).join(", ")}` : "";
     document.querySelectorAll("select.choice").forEach(el => el.onchange = () => setChoice(el.dataset.g, el.value));
     const changed = Object.keys(options).filter(g => assign[g] !== auto[g]);
+    document.getElementById("copylink").hidden = !left.length && !changed.length;
     document.getElementById("reset").hidden = !changed.length;
     // Summary cards
     document.getElementById("summary").innerHTML = slots.map(s => {
@@ -226,7 +267,7 @@ function render(data) {
     // Class table
     const onlyHit = document.getElementById("onlyClash").checked;
     const pool = lessons.filter(candidate);
-    let groups = uniq(pool.map(l => l.group));
+    let groups = uniq(pool.map(l => l.group)).sort(byLike);
     if (onlyHit) groups = groups.filter(g => options[g]);
     const rows = groups.map(g => {
       const gl = pool.filter(l => l.group === g);
@@ -259,8 +300,13 @@ function render(data) {
 
   document.getElementById("onlyClash").onchange = draw;
   document.getElementById("showUnknown").onchange = draw;
-  document.getElementById("tickall").onclick = () => { localStorage.removeItem(EXCL); draw(); };
-  document.getElementById("reset").onclick = () => { localStorage.removeItem(STORE); draw(); };
+  document.getElementById("tickall").onclick = () => { state.out.clear(); save(); draw(); };
+  document.getElementById("reset").onclick = () => { state.pick = {}; save(); draw(); };
+  document.getElementById("copylink").onclick = async e => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Link copied"; }
+    catch (err) { prompt("Copy this link:", location.href); }
+    setTimeout(() => e.target.textContent = "Copy link to this plan", 2000);
+  };
   draw();
 
   document.getElementById("foot").textContent =
