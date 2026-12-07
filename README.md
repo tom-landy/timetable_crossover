@@ -1,6 +1,6 @@
 # First-year session planner
 
-Static site showing which first-year classes (codes like `D1A`, `Q1B`) are in lessons during three planned sessions on Monday and Tuesday.
+Static site for planning three Monday/Tuesday sessions that take first-year classes (codes like `D1A`, `Q1B`) out of lessons. Shows which lessons are cancelled, which teachers that releases, and which rooms it frees.
 
 - `public/` is the site. `public/data.json` is the parsed timetable data.
 - Session times and dates are set at the top of `public/app.js` (`PLAN`).

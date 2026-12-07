@@ -46,16 +46,30 @@ tbody th { font-weight: 600; white-space: nowrap; }
 tbody th small { display: block; font-weight: 400; color: var(--muted); }
 
 .cell { min-width: 150px; }
+td.num, th.num { text-align: center; border-left: 2px solid var(--line); font-weight: 600; }
 .lesson { background: var(--y1-bg); border-left: 3px solid var(--y1); border-radius: 4px; padding: 4px 6px; margin-bottom: 3px; font-size: 12px; }
-.lesson.other { background: var(--other-bg); border-left-color: var(--other); }
+.lesson.unk { background: var(--other-bg); border-left-color: var(--other); }
 .lesson b { display: block; }
-td.free { background: var(--free-bg); color: var(--free); font-size: 12px; }
-
+td.none { color: var(--muted); font-size: 12px; }
+.state { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 3px; }
+td.st-free, td.st-released { background: var(--free-bg); }
+td.st-free .state, td.st-released .state { color: var(--free); }
+td.st-part { background: #eef6e9; }
+td.st-part .state { color: #4d7a1f; }
+td.st-teaching .state { color: var(--muted); }
+.lesson:not(.out) { background: #eef0f2; border-left-color: #9aa4ae; }
+td.st-teaching .lesson, td.st-part .lesson:not(.out) { background: #eef0f2; border-left-color: #9aa4ae; }
+#classes .lesson { background: var(--y1-bg); border-left-color: var(--y1); }
+#classes .lesson.unk { background: var(--other-bg); border-left-color: var(--other); }
+.lesson.out { opacity: .85; }
+.outtag { display: table; font-size: 10px; font-weight: 600; text-transform: uppercase; background: var(--y1); color: #fff; border-radius: 3px; padding: 0 4px; margin: 1px 0 2px; }
+.card .line { font-size: 12px; margin-top: 4px; }
+.card .line span { color: var(--muted); }
 .tag, .chip { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 10px; }
 .tag.part { background: #fde8e4; color: #a0321e; }
 .chip { background: var(--y1-bg); color: var(--y1); font-weight: 600; }
 .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin: 0 4px 0 10px; }
-.key.y1 { background: var(--y1-bg); border: 1px solid var(--y1); }
-.key.other { background: var(--other-bg); border: 1px solid var(--other); }
-.key.free { background: var(--free-bg); border: 1px solid var(--free); }
+.key.rel, .key.free { background: var(--free-bg); border: 1px solid var(--free); }
+.key.part { background: #eef6e9; border: 1px solid #4d7a1f; }
+.key.teach { background: #fff; border: 1px solid #9aa4ae; }
 .lesson .mins { display: block; color: var(--muted); font-size: 11px; }

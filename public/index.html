@@ -19,24 +19,24 @@
   </section>
 
   <section>
-    <h2>First-year classes in each session</h2>
-    <p class="note">A cell shows the lesson a class has that overlaps the session. Any overlap counts as busy. Minutes in lesson are shown when the lesson does not fill the whole session (often just a break or lunch).</p>
+    <h2>First-year classes taken out of lessons</h2>
+    <p class="note">Each cell is the lesson that class would miss. Where the lesson does not fill the whole session, the minutes missed are shown (usually the gap is just a break or lunch).</p>
     <div class="filters">
-      <label><input type="checkbox" id="onlyClash" checked> Only classes with a lesson on Mon/Tue</label>
-      <label><input type="checkbox" id="showUnknown"> Include groups with no year in the code (e.g. QSA, QSB)</label>
+      <label><input type="checkbox" id="onlyClash" checked> Only classes that miss a lesson</label>
+      <label><input type="checkbox" id="showUnknown"> Also take out groups with no year in the code (e.g. QSA, QSB Level 2)</label>
     </div>
     <div class="scroll"><table id="classes"></table></div>
   </section>
 
   <section>
-    <h2>Staff in each session</h2>
-    <p class="note"><span class="key y1"></span> teaching first years <span class="key other"></span> teaching something else <span class="key free"></span> free</p>
+    <h2>Staff during each session</h2>
+    <p class="note"><span class="key rel"></span> released (their class is taken out) <span class="key part"></span> part released <span class="key teach"></span> still teaching <span class="key free"></span> free anyway</p>
     <div class="scroll"><table id="staff"></table></div>
   </section>
 
   <section>
-    <h2>Not counted as first years</h2>
-    <p class="note">Lessons on Mon/Tue in these sessions where the code has no year digit. Check whether any of these students should be included.</p>
+    <h2>Lessons with no year in the code</h2>
+    <p class="note">These run during the sessions but are not treated as first years unless you tick the box above. Check whether any of these students should come out too.</p>
     <div class="scroll"><table id="unknown"></table></div>
   </section>
 </main>
