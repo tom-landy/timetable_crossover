@@ -53,8 +53,52 @@ function render(data) {
   const inSlot = (l, s) => l.day === s.day && overlap(l, s) > 0;
   const noYear = l => l.kind === "class" && l.year === null;
   const unknownIn = () => document.getElementById("showUnknown").checked;
-  // A lesson is "pulled" if its class is first year (or year unknown and the box is ticked).
-  const pulled = l => l.kind === "class" && (l.year === 1 || (unknownIn() && l.year === null));
+  // A group is a candidate if it is first year (or year unknown and the box is ticked).
+  const candidate = l => l.kind === "class" && (l.year === 1 || (unknownIn() && l.year === null));
+  const key = s => `${s.day}|${s.name}`;
+  const short = k => { const [d, n] = k.split("|"); return `${d.slice(0, 3)} ${n.replace("Session ", "S")}`; };
+  const slotOf = l => slots.find(s => inSlot(l, s));
+
+  // Each group attends exactly one session. Groups with a lesson in more than one
+  // session get the choice that keeps session sizes most even; the page can override it.
+  const STORE = "assign-v1";
+  let assign = {}, options = {}, auto = {};
+  function computeAssign() {
+    options = {};
+    lessons.filter(candidate).forEach(l => {
+      const s = slotOf(l);
+      if (s) (options[l.group] ||= new Set()).add(key(s));
+    });
+    Object.keys(options).forEach(g => options[g] = slots.map(key).filter(k => options[g].has(k)));
+    const fixed = {}, multi = [];
+    slots.forEach(s => fixed[key(s)] = 0);
+    Object.entries(options).forEach(([g, o]) => o.length === 1 ? fixed[o[0]]++ : multi.push(g));
+    multi.sort();
+    let best = null, bestScore = Infinity;
+    const pick = {}, count = { ...fixed };
+    (function walk(i) {
+      if (i === multi.length) {
+        const score = Object.values(count).reduce((a, c) => a + c * c, 0);
+        if (score < bestScore) { bestScore = score; best = { ...pick }; }
+        return;
+      }
+      for (const k of options[multi[i]]) { pick[multi[i]] = k; count[k]++; walk(i + 1); count[k]--; }
+    })(0);
+    auto = {};
+    Object.entries(options).forEach(([g, o]) => auto[g] = o.length === 1 ? o[0] : best[g]);
+    const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+    assign = { ...auto };
+    Object.entries(saved).forEach(([g, k]) => { if (options[g]?.includes(k)) assign[g] = k; });
+  }
+  function setChoice(g, k) {
+    const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+    if (k === auto[g]) delete saved[g]; else saved[g] = k;
+    localStorage.setItem(STORE, JSON.stringify(saved));
+    document.getElementById("reset").onclick = () => { localStorage.removeItem(STORE); draw(); };
+  draw();
+  }
+  // A lesson is "pulled" if its group attends the session that lesson falls in.
+  const pulled = l => candidate(l) && slotOf(l) && assign[l.group] === key(slotOf(l));
 
   // Per staff member per slot: free / released / part released / still teaching
   function staffState(code, s) {
@@ -90,10 +134,13 @@ function render(data) {
       const part = m.ov < full ? `<span class="mins">${m.ov} of ${full} min ${minsLabel}</span>` : "";
       const name = m.n > 1 ? `${m.group} (${m.n} lessons)` : m.code;
       const cls = clsFn(m);
-      return `<div class="lesson ${cls}"><b>${esc(name)}</b>${cls === "out" ? `<span class="outtag">Class taken out</span>` : ""}${esc(m.start)}–${esc(m.end)} · ${esc(m.staff)}${was}${part}` +
+      return `<div class="lesson ${cls}"><b>${esc(name)}</b>${cls === "out" ? `<span class="outtag">Class taken out</span>` : cls === "stay" ? `<span class="staytag">Stays in lesson</span>` : ""}${esc(m.start)}–${esc(m.end)} · ${esc(m.staff)}${was}${part}` +
         (showTitle ? `<div>${esc(m.title)}</div>` : "") + `</div>`;
     }).join("");
   };
+
+  const choice = g => `<select class="choice" data-g="${esc(g)}" title="This group could attend any of these sessions">${options[g].map(k =>
+    `<option value="${esc(k)}" ${assign[g] === k ? "selected" : ""}>${short(k)}${auto[g] === k ? " (suggested)" : ""}</option>`).join("")}</select>`;
 
   // Simple view: one block per day, a column per session, a plain list of groups.
   function drawDays() {
@@ -105,14 +152,14 @@ function render(data) {
           const seen = {};
           lessons.filter(l => pulled(l) && inSlot(l, s)).forEach(l => {
             const k = `${l.group}|${l.staff}`;
-            seen[k] ||= { group: l.group, title: l.title, staff: l.staff, room: l.room };
+            seen[k] ||= { group: l.group, title: l.title, staff: l.staff };
           });
           const rows = Object.values(seen).sort((a, b) => a.group.localeCompare(b.group));
           return `<div class="session">
             <div class="shead"><b>${se.name}</b><span>${se.start}–${se.end}</span></div>
             <div class="count">${rows.length} group${rows.length === 1 ? "" : "s"}</div>
             <ul>${rows.map(r => `<li>
-              <div class="grp">${esc(r.group)}</div>
+              <div class="grp">${esc(r.group)}${options[r.group].length > 1 ? choice(r.group) : ""}</div>
               <div class="meta"><span>${esc(r.title)}</span><span class="who">${esc(r.staff)}</span></div>
             </li>`).join("") || `<li class="empty">No first-year groups</li>`}</ul>
           </div>`;
@@ -121,7 +168,11 @@ function render(data) {
   }
 
   function draw() {
+    computeAssign();
     drawDays();
+    document.querySelectorAll("select.choice").forEach(el => el.onchange = () => setChoice(el.dataset.g, el.value));
+    const changed = Object.keys(options).filter(g => assign[g] !== auto[g]);
+    document.getElementById("reset").hidden = !changed.length;
     // Summary cards
     document.getElementById("summary").innerHTML = slots.map(s => {
       const p = lessons.filter(l => pulled(l) && inSlot(l, s));
@@ -145,18 +196,17 @@ function render(data) {
 
     // Class table
     const onlyHit = document.getElementById("onlyClash").checked;
-    const pool = lessons.filter(pulled);
+    const pool = lessons.filter(candidate);
     let groups = uniq(pool.map(l => l.group));
-    const lost = g => slots.filter(s => pool.some(l => l.group === g && inSlot(l, s))).length;
-    if (onlyHit) groups = groups.filter(g => lost(g) > 0);
+    if (onlyHit) groups = groups.filter(g => options[g]);
     const rows = groups.map(g => {
       const gl = pool.filter(l => l.group === g);
       return `<tr><th>${esc(g)}<small>${esc(gl[0].title)}</small></th>${slots.map(s => {
         const hits = gl.filter(l => inSlot(l, s));
-        return `<td class="cell ${s.first ? "daystart" : ""} ${hits.length ? "" : "none"}">${hits.length ? boxes(hits, s, l => noYear(l) ? "unk" : "", false) : "No lesson missed"}</td>`;
-      }).join("")}<td class="num">${lost(g)}</td></tr>`;
+        return `<td class="cell ${s.first ? "daystart" : ""} ${hits.length ? "" : "none"}">${hits.length ? boxes(hits, s, l => !pulled(l) ? "stay" : noYear(l) ? "unk" : "", false) : ""}</td>`;
+      }).join("")}<td class="num">${options[g] ? short(assign[g]) : "–"}</td></tr>`;
     });
-    document.getElementById("classes").innerHTML = head(`<th class="num">Sessions<span class="time">lost</span></th>`) +
+    document.getElementById("classes").innerHTML = head(`<th class="num">Attends</th>`) +
       `<tbody>${rows.join("") || `<tr><td colspan="${slots.length + 2}">No classes match.</td></tr>`}</tbody>`;
 
     // Staff table
@@ -180,6 +230,7 @@ function render(data) {
 
   document.getElementById("onlyClash").onchange = draw;
   document.getElementById("showUnknown").onchange = draw;
+  document.getElementById("reset").onclick = () => { localStorage.removeItem(STORE); draw(); };
   draw();
 
   document.getElementById("foot").textContent =

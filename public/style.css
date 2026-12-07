@@ -93,3 +93,8 @@ td.st-teaching .lesson, td.st-part .lesson:not(.out) { background: #eef0f2; bord
 .session li.empty { color: var(--muted); }
 details { margin-top: 40px; }
 details > summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 10px 0; }
+.session .grp { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+select.choice { font: inherit; font-size: 12px; font-weight: 400; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+#reset { font: inherit; font-size: 12px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+#classes .lesson.stay { background: #eef0f2; border-left-color: #9aa4ae; color: var(--muted); }
+.staytag { display: table; font-size: 10px; font-weight: 600; text-transform: uppercase; background: #9aa4ae; color: #fff; border-radius: 3px; padding: 0 4px; margin: 1px 0 2px; }

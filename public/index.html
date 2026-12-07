@@ -13,7 +13,9 @@
 </header>
 
 <main>
-  <p class="lead">First-year groups in each session. For the event, first years follow the 2nd-year timetable, so each group listed comes out of that lesson.</p>
+  <p class="lead">First-year groups in each session. Each group attends once and comes out of that lesson; first years follow the 2nd-year timetable for the event.
+    Groups with a lesson in more than one session have a drop-down: the suggested session keeps the sessions evenly sized, and in their other sessions they stay in lesson.
+    <button id="reset" hidden>Reset to suggested</button></p>
   <div id="days"></div>
 
   <details>
@@ -28,7 +30,7 @@
       <h2>First-year groups by session</h2>
       <p class="note">Periods 1 and 2 become 09:00–11:10, periods 3 and 5 become 11:25–13:35, period 6 stays 14:15–16:25. Usual times are shown underneath.</p>
       <div class="filters">
-        <label><input type="checkbox" id="onlyClash" checked> Only groups in a session</label>
+        <label><input type="checkbox" id="onlyClash" checked> Only groups that attend a session</label>
         <label><input type="checkbox" id="showUnknown"> Also include groups with no year or level in the code</label>
       </div>
       <div class="scroll"><table id="classes"></table></div>
